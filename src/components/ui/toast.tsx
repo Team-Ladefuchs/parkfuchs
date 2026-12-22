@@ -1,6 +1,5 @@
 "use client";
 
-import * as React from "react";
 import { Toast as ToastPrimitive } from "@base-ui/react/toast";
 import { cn } from "cn";
 import CircleCheckIcon from "lucide-react/icons/circle-check";
@@ -11,6 +10,7 @@ import TriangleAlertIcon from "lucide-react/icons/triangle-alert";
 import XIcon from "lucide-react/icons/x";
 
 import { Button } from "@/components/ui/button";
+import type * as React from "react";
 
 const toast = ToastPrimitive.createToastManager();
 

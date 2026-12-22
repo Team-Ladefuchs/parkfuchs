@@ -1,6 +1,7 @@
-import React, { type ReactNode, createContext, useState } from "react";
+import { type ReactNode, createContext, useState } from "react";
 
 import { type InboxCity } from "@/db/types";
+import type React from "react";
 
 interface AppContextType {
 	editCity: InboxCity | null;

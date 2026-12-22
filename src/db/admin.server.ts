@@ -1,5 +1,3 @@
-import type PocketBase from "pocketbase";
-
 import { assertSameOrigin, requireAdminPocketBase } from "@/auth/admin.server";
 import {
 	type AdminTicket,
@@ -10,6 +8,7 @@ import {
 	type TicketValues,
 } from "@/db/admin.types";
 import { type CityRepo, type Website } from "@/db/types";
+import type PocketBase from "pocketbase";
 
 interface PocketBaseTicketRecord extends TicketValues {
 	id: string;

@@ -4,8 +4,8 @@ import {
 	setResponseHeader,
 } from "@tanstack/react-start/server";
 import { type AuthRecord, type RecordModel } from "pocketbase";
-import type PocketBase from "pocketbase";
 import { createPocketBaseClient } from "@/db/pocketbase.server";
+import type PocketBase from "pocketbase";
 
 const cookieName = "pb_auth";
 const cookieMaxAge = 60 * 60 * 24 * 7;
