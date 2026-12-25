@@ -274,8 +274,8 @@ function parseInput(newCity: NewCity): NewCity {
 }
 
 export async function saveCity(newCity: NewCity): Promise<RawCity> {
-	// `moderationStatus` is a hidden, superuser-only field; the collection's
-	// field default ("pending") applies it on public creates.
+	// `moderationStatus` is a hidden, superuser-only field, so it stays empty
+	// here. The admin code treats empty as pending.
 	const cityToSave = {
 		...parseInput(newCity),
 		approved: false,
