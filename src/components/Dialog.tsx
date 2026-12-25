@@ -92,7 +92,7 @@ export default function Dialog({
 		const isCorrection = Boolean(editCity);
 
 		const toSave: NewCity = {
-			parkingHours: parseFloat(formData.parkingHours?.toString() ?? "0"),
+			parkingHours: parseFloat(formData.parkingHours?.toString()) || 0,
 			website: formData.website,
 			city: selectedCity.cityRefId,
 			websiteExtras: websiteExtras,

@@ -46,7 +46,7 @@ pnpm start
 ```
 
 The production output is generated in `.output/` and served with
-`node .output/server/index.mjs`.
+`bun .output/server/index.mjs`.
 
 ## Nix
 

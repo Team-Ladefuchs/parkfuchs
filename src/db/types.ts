@@ -32,6 +32,12 @@ export const newCitySchema = z.object({
 	websiteExtras: z.array(websiteSchema),
 });
 
+// The length limit applies to public submissions only: stored records may be
+// longer because admins can edit them.
+export const citySubmissionSchema = newCitySchema.extend({
+	information: z.string().trim().max(800),
+});
+
 // Shape of a `cityInbox` record exactly as PocketBase returns it (and thus
 // the wire format of the public `GET /api/city` endpoint): the expanded city
 // lives under `expand.city`, there is no `cityRef` yet.

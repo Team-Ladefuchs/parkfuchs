@@ -1,7 +1,0 @@
-{
-	"plugins": ["unused-imports"],
-	"rules": {
-		"quotes": ["error", "double"],
-		"unused-imports/no-unused-imports": "warning"
-	}
-}

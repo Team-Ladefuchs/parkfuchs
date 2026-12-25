@@ -1,6 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 import * as city from "@/db/city.server";
-import { type NewCity } from "@/db/types";
+import { citySubmissionSchema } from "@/db/types";
 
 export const getEnabledInboxCities = createServerFn({ method: "GET" }).handler(
 	() => city.getEnabledInboxCities()
@@ -27,5 +27,5 @@ export const autocomplete = createServerFn({ method: "GET" })
 	.handler(({ data }) => city.autocomplete(data.query, data.maxResults));
 
 export const saveCity = createServerFn({ method: "POST" })
-	.validator((data: NewCity) => data)
+	.validator(citySubmissionSchema)
 	.handler(({ data }) => city.saveCity(data));

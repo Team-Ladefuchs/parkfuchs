@@ -64,7 +64,7 @@
             inherit (finalAttrs) pname src;
             inherit pnpm;
             fetcherVersion = 4;
-            hash = "sha256-Om7CPuhqy6Z+j6ys5cnrTbLqvgKoGmVXVXLsKVapl1k=";
+            hash = "sha256-9wzLU/5jqeily/mOa85EvOLbiG+ApMRa8hFw44vH5lU=";
           };
           buildPhase = ''
             runHook preBuild

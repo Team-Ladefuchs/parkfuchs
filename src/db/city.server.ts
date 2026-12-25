@@ -1,4 +1,3 @@
-import h2p from "html2plaintext";
 import { type RecordService } from "pocketbase";
 
 import { type CityRepo, type CityStats, type InboxCity, type NewCity, type RawCity, type ResultCity } from "@/db/types";
@@ -242,8 +241,8 @@ async function citAlreadyExists(
 	return false;
 }
 
-async function parseInput(newCity: NewCity): Promise<NewCity> {
-	const information = h2p(newCity.information.trim());
+function parseInput(newCity: NewCity): NewCity {
+	const information = newCity.information.trim();
 
 	if (newCity.nonePrivileges) {
 		return {
@@ -278,7 +277,7 @@ export async function saveCity(newCity: NewCity): Promise<RawCity> {
 	// `moderationStatus` is a hidden, superuser-only field; the collection's
 	// field default ("pending") applies it on public creates.
 	const cityToSave = {
-		...(await parseInput(newCity)),
+		...parseInput(newCity),
 		approved: false,
 	};
 

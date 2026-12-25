@@ -5,8 +5,10 @@ import {
 	autocomplete,
 	getEnabledInboxCities,
 	pocketBaseInstance,
+	saveCity,
 	search,
 } from "@/db/city.server";
+import { type NewCity, citySubmissionSchema } from "@/db/types";
 
 test("shared city client completes overlapping collection queries", async (t) => {
 	const pocketBase = await pocketBaseInstance();
@@ -65,4 +67,60 @@ test("shared city client completes overlapping collection queries", async (t) =>
 	} finally {
 		pocketBase.beforeSend = beforeSend;
 	}
+});
+
+const submission: NewCity = {
+	city: "berlin",
+	information: "",
+	website: null,
+	parkingHours: 2,
+	useBusLane: false,
+	untilMaxMarkingHour: false,
+	freeParking: true,
+	withEMark: true,
+	parkingDisk: false,
+	nonePrivileges: false,
+	whileCharging: false,
+	currentCity: null,
+	websiteExtras: [],
+};
+
+test("saveCity stores the free text as typed", async () => {
+	const pocketBase = await pocketBaseInstance();
+	const beforeSend = pocketBase.beforeSend;
+	pocketBase.beforeSend = (url, options) => ({
+		url,
+		options: {
+			...options,
+			fetch: async (_url, init) =>
+				Response.json(JSON.parse(String(init?.body))),
+		},
+	});
+
+	try {
+		for (const information of [
+			"Zeile 1\nZeile 2\n\nAbsatz",
+			"a<b und c",
+			"https://example.com/?a=1&copy=2",
+		]) {
+			const saved = await saveCity({
+				...submission,
+				information: `  ${information}\n`,
+			});
+			assert.equal(saved.information, information);
+			assert.equal(saved.approved, false);
+		}
+	} finally {
+		pocketBase.beforeSend = beforeSend;
+	}
+});
+
+test("submissions are limited to 800 characters of free text", () => {
+	const withText = (length: number) =>
+		citySubmissionSchema.safeParse({
+			...submission,
+			information: "x".repeat(length),
+		}).success;
+	assert.equal(withText(800), true);
+	assert.equal(withText(801), false);
 });
