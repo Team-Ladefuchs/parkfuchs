@@ -14,26 +14,7 @@ import {
 	rejectTicket,
 	reopenTicket,
 } from "@/db/admin.server";
-import { type TicketValues } from "@/db/admin.types";
-
-const websiteSchema = z.object({
-	label: z.string().max(100),
-	url: z.string().max(2000),
-});
-
-const ticketValuesSchema: z.ZodType<TicketValues> = z.object({
-	information: z.string().max(10000),
-	website: z.string().max(2000).nullable(),
-	parkingHours: z.number().min(0).max(24),
-	useBusLane: z.boolean(),
-	untilMaxMarkingHour: z.boolean(),
-	freeParking: z.boolean(),
-	withEMark: z.boolean(),
-	parkingDisk: z.boolean(),
-	nonePrivileges: z.boolean(),
-	whileCharging: z.boolean(),
-	websiteExtras: z.array(websiteSchema).max(20),
-});
+import { ticketValuesSchema } from "@/db/admin.types";
 
 const ticketIdSchema = z.string().min(1).max(64);
 

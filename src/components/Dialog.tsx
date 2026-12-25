@@ -6,10 +6,10 @@ import { AppContext } from "@/context/appContext";
 import { getCityById, saveCity } from "@/db/city.functions";
 import Form from "@/components/Form";
 import SubmissionSuccess from "@/components/SubmissionSuccess";
-import { webKeyPattern } from "@/components/WebsiteAddField";
 import AutoCompleteInput from "@/components/AutoCompleteInput";
+import { fromExtraFields } from "@/functions/websiteExtras";
 
-import { type NewCity, type Website } from "@/db/types";
+import { type NewCity } from "@/db/types";
 
 interface Properties {
 	isOpen: boolean;
@@ -73,14 +73,6 @@ export default function Dialog({
 	}, [editCity]);
 
 	const onSubmit = async (formData: NewCity) => {
-		const websiteExtras: Array<Website> = Object.entries(formData)
-			.filter(([key]) => key.startsWith(webKeyPattern))
-			.filter(
-				(entry): entry is [string, string] =>
-					typeof entry[1] === "string",
-			)
-			.map(([_key, url]) => ({ url }));
-
 		if (!selectedCity || !formData) {
 			return;
 		}
@@ -95,7 +87,10 @@ export default function Dialog({
 			parkingHours: parseFloat(formData.parkingHours?.toString()) || 0,
 			website: formData.website,
 			city: selectedCity.cityRefId,
-			websiteExtras: websiteExtras,
+			websiteExtras: fromExtraFields(
+				formData,
+				editCity?.websiteExtras,
+			),
 			information: formData.information.trim(),
 			useBusLane: formData.useBusLane,
 			untilMaxMarkingHour: formData.untilMaxMarkingHour,
@@ -197,6 +192,8 @@ export default function Dialog({
 						/>
 					) : isOpen ? (
 						<Form
+							// Remount to prefill the form when a correction starts.
+							key={editCity?.id ?? "new"}
 							selectedCity={selectedCity}
 							doReset={isResetForm}
 							isSubmitting={isSubmitting}

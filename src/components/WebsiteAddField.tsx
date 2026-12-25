@@ -3,8 +3,6 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { type JSX } from "react";
 import { type UseFormRegister } from "react-hook-form";
 
-export const webKeyPattern = "website-extra-";
-
 interface Props {
 	isDisabled: boolean;
 	registerFn: UseFormRegister<any>;

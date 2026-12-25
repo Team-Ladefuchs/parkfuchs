@@ -11,10 +11,11 @@ import Undo2Icon from "lucide-react/icons/undo-2";
 
 import { isValidUrl } from "@/functions/utils";
 import { AppContext } from "@/context/appContext";
-import WebsiteAddField, { webKeyPattern } from "@/components/WebsiteAddField";
+import { extraFieldName, toExtraFields } from "@/functions/websiteExtras";
+import WebsiteAddField from "@/components/WebsiteAddField";
 
 import { type SlimCity } from "@/components/Dialog";
-import { type NewCity } from "@/db/types";
+import { type NewCity, maxInformationLength } from "@/db/types";
 
 export interface Properties {
 	children?: ReactNode;
@@ -27,8 +28,6 @@ export interface Properties {
 }
 
 const maxWebsiteLength = 4;
-
-const initWebsiteInputs = ["website"];
 
 const checkboxClassName =
 	"form-check-input h-5 w-5 cursor-pointer rounded border-gray-500 text-green-darker focus:ring-1 focus:ring-green-darker disabled:opacity-70";
@@ -62,11 +61,23 @@ export default function Form({
 				website: null,
 			};
 		}
-		return Object.assign({}, editCity);
+		return { ...editCity, ...toExtraFields(editCity.websiteExtras) };
 	};
 
-	const { register, handleSubmit, reset, getValues, setValue, watch } =
-		useForm<NewCity>({ defaultValues: initFields() });
+	const initWebsiteInputs = () => [
+		"website",
+		...Object.keys(toExtraFields(editCity?.websiteExtras)),
+	];
+
+	const {
+		register,
+		handleSubmit,
+		reset,
+		getValues,
+		setValue,
+		watch,
+		formState: { errors },
+	} = useForm<NewCity>({ defaultValues: initFields() });
 
 	const [websiteExtrasInputs, setWebsiteExtrasInputs] =
 		useState<Array<string>>(initWebsiteInputs);
@@ -88,7 +99,7 @@ export default function Form({
 	useEffect(() => {
 		if (doReset) {
 			reset();
-			setWebsiteExtrasInputs(initWebsiteInputs);
+			setWebsiteExtrasInputs(initWebsiteInputs());
 			setDisableCanAddMoreWebsite(true);
 			setFormValid(false);
 		}
@@ -358,9 +369,8 @@ export default function Form({
 						</label>
 
 						<div className="grid gap-2">
-							{websiteExtrasInputs
-								.slice(0, maxWebsiteLength)
-								.map((field: any, index: number) => {
+							{websiteExtrasInputs.map(
+								(field: any, index: number) => {
 									return (
 										<div key={field}>
 											<WebsiteAddField
@@ -375,16 +385,17 @@ export default function Form({
 												addMoreField={() => {
 													setWebsiteExtrasInputs([
 														...websiteExtrasInputs,
-														`${webKeyPattern}${
-															websiteExtrasInputs.length +
-															1
-														}`,
+														extraFieldName(
+															websiteExtrasInputs.length -
+																1
+														),
 													]);
 												}}
 											/>
 										</div>
 									);
-								})}
+								}
+							)}
 						</div>
 						<p className="mt-2 text-sm text-gray-600">
 							Bitte hinterlege einen Link als Quelle, damit dieser
@@ -399,12 +410,20 @@ export default function Form({
 							id="message"
 							rows={4}
 							{...register("information", {
-								maxLength: 800,
+								validate: (text) =>
+									text.trim().length <=
+										maxInformationLength ||
+									`Bitte kürze den Text auf höchstens ${maxInformationLength} Zeichen (aktuell ${text.trim().length}).`,
 							})}
 							aria-label="Freitext: Für den Fall, dass die obigen Felder nicht ausreichen"
 							className="block p-2.5 w-full max-h-full text-gray-900 bg-neutral-100 rounded-lg border border-gray-200 focus:border-green max-h-22 focus:bg-white focus:outline-none focus:ring-1 focus:ring-green focus:border-transparent "
 							placeholder="Für den Fall, dass die obigen Felder nicht ausreichen (max. 800 Zeichen)"
 						></textarea>
+						{errors.information && (
+							<p role="alert" className="mt-1 text-sm text-red">
+								{errors.information.message}
+							</p>
+						)}
 					</div>
 				</>
 			)}
