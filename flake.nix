@@ -64,7 +64,8 @@
             inherit (finalAttrs) pname src;
             inherit pnpm;
             fetcherVersion = 4;
-            hash = "sha256-9wzLU/5jqeily/mOa85EvOLbiG+ApMRa8hFw44vH5lU=";
+            # Linux hash. The same lockfile hashes differently on macOS.
+            hash = "sha256-K3+4Vo1cvl+GKkbaDLiCSijHD+Jr4jt8CwYZJF4CtHY=";
           };
           buildPhase = ''
             runHook preBuild
